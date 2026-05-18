@@ -1,0 +1,27 @@
+name: Submit B12 Application
+
+on:
+  workflow_dispatch:
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Submit application
+        env:
+          B12_SIGNING_SECRET: ${{ secrets.B12_SIGNING_SECRET }}
+          APPLICANT_NAME: "Daniel Akintoye"
+          APPLICANT_EMAIL: "akintoyedaniel4real@gmail.com"
+          RESUME_LINK: "https://www.linkedin.com/in/daniel-akintoye-23bb75209/"
+          REPOSITORY_LINK: "https://github.com/danyomi002/b12-application.git"
+          ACTION_RUN_LINK: "https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+        run: python submit_application.py
